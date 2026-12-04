@@ -55,7 +55,7 @@ nav button[aria-current=true]::after{content:"";position:absolute;inset:auto 13p
 @keyframes run{to{transform:translateX(100%)}}
 @media(prefers-reduced-motion:reduce){.tick .run{animation:none;padding:0}}
 /* card picture */
-.card{position:relative;overflow:hidden;color:#fff;border-radius:6px;background:radial-gradient(120% 90% at 0% 100%,#22336f 0,transparent 55%),radial-gradient(110% 85% at 100% 0%,#7a1d47 0,transparent 62%),#0b1024;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,3.2vw,40px);isolation:isolate}
+.card{position:relative;overflow:hidden;color:#fff;border-radius:6px;background:radial-gradient(120% 90% at 0% 100%,#22336f 0,transparent 55%),radial-gradient(110% 85% at 100% 0%,#7a1d47 0,transparent 62%),#0b1024;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,3.2vw,40px);isolation:isolate;padding-top:78px}
 .card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 26px,rgba(255,255,255,.028) 26px 29px),radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.5px) 0 0/22px 22px;z-index:-1}
 .card .brand{position:absolute;top:22px;inset-inline-start:24px;background:var(--red);font:800 14px/1 Cairo,var(--sans);padding:6px 11px 8px;border-radius:6px}
 .card .en{position:absolute;top:28px;inset-inline-end:24px;font:600 10px/1 var(--sans);letter-spacing:3px;opacity:.7;direction:ltr}
@@ -79,7 +79,7 @@ main{padding-block:32px 48px}
 .sec{margin-top:48px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:30px 28px;margin-top:16px}
 .item{cursor:pointer;display:flex;flex-direction:column;gap:10px}
-.item .card{min-height:150px;padding:16px;justify-content:space-between;transition:filter .2s}
+.item .card{min-height:150px;padding:16px;padding-top:16px;justify-content:space-between;transition:filter .2s}
 .item:hover .card{filter:brightness(1.12)}
 .item .card .mark{font:800 13px/1 Cairo,var(--sans);opacity:.9}
 .item h4{margin:0;font:700 19px/1.55 var(--serif);transition:color .15s}
@@ -141,7 +141,7 @@ const when=t=>day(t)+' · '+hm(t);
 document.getElementById('today').textContent=day(new Date());
 const catsEl=document.getElementById('cats');
 const drawCats=()=>{catsEl.innerHTML=CATS.map(c=>`<button data-c="${esc(c)}" aria-current="${c===cat}">${esc(c)}</button>`).join('')};
-const bigCard=n=>`<div class="card" data-id="${esc(n.id)}"><span class="brand">كليك نيوز</span><span class="en">CLICK NEWS</span><span class="chip">${esc(n.c)}</span><h2 class="hl">${esc(n.h)}</h2><p>${esc(n.s)}</p></div>`;
+const bigCard=n=>`<div class="card" data-id="${esc(n.id)}"><span class="brand">كليك نيوز</span><span class="chip">${esc(n.c)}</span><h2 class="hl">${esc(n.h)}</h2><p>${esc(n.s)}</p></div>`;
 const row=(n,i)=>`<div class="row" data-id="${esc(n.id)}" tabindex="0"><span class="num">${i+1}</span><div><b>${esc(n.h)}</b><small>${esc(n.c)} · ${hm(n.t)}</small></div></div>`;
 const item=n=>`<article class="item" data-id="${esc(n.id)}" tabindex="0"><div class="card"><span class="mark">كليك نيوز</span><span class="chip">${esc(n.c)}</span></div><h4>${esc(n.h)}</h4><p>${esc(n.s)}</p><span class="meta">${when(n.t)}</span></article>`;
 const title=t=>`<h3 class="sec-t"><i></i>${esc(t)}</h3>`;
