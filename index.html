@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كليك نيوز</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet, assured Arabic daily; the Facebook page dressed for print
+   IDEA: a broadsheet front page, with the page's dark news card as its only picture
+   PICTURE: the lead story set as a large Click News card: navy, plum light, a fine red rule
+   COLOUR and TYPE: white paper, navy ink #0b1024, red #d7142f; Naskh headlines, Plex Arabic text, Cairo logo
+   LAYOUT: centred masthead with hairline rules, lead + numbered latest, column grid, opinion band, footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#080c1c);--paper:light-dark(#f6f6f8,#0e1430);--ink:light-dark(#0b1024,#eceef6);--mute:light-dark(#616780,#9aa1bd);--line:light-dark(#e3e4ec,#1e2645);--red:#d7142f;--navy:#0b1024;--plum:#7a1d47;--serif:"Noto Naskh Arabic","Amiri",serif;--sans:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+.hl{font-family:var(--serif);font-weight:700;line-height:1.45;text-wrap:balance}
+/* masthead */
+.bar{height:4px;background:var(--red)}
+.mast .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding-block:22px 18px}
+.date{color:var(--mute);font-size:14px}
+.logo{display:inline-block;background:var(--red);color:#fff;font:800 30px/1 Cairo,var(--sans);padding:10px 20px 13px;border-radius:10px}
+.brandbox{text-align:center}
+.latin{display:block;font:600 11px/1 var(--sans);letter-spacing:4px;color:var(--mute);margin-top:9px;direction:ltr}
+.search{justify-self:end;display:flex;border-bottom:1px solid var(--line)}
+.search input{background:none;border:0;color:var(--ink);font:inherit;font-size:16px;padding:8px 2px;width:190px}
+.search input::placeholder{color:var(--mute)}
+nav{background:var(--bg);border-block:1px solid var(--line);position:sticky;top:0;z-index:5;box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;justify-content:center;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;background:none;border:0;color:var(--mute);padding:11px 13px;min-height:46px;font-weight:500;font-size:15px;position:relative}
+nav button:hover{color:var(--ink)}
+nav button[aria-current=true]{color:var(--ink);font-weight:600}
+nav button[aria-current=true]::after{content:"";position:absolute;inset:auto 13px 0;height:2px;background:var(--red)}
+/* ticker */
+.tick{background:var(--navy);color:#e8eaf3;font-size:15px;overflow:hidden}
+.tick .wrap{display:flex;align-items:center;gap:16px;min-height:40px}
+.tick b{flex:none;color:#fff;background:var(--red);padding:1px 12px 3px;border-radius:4px;font-weight:600;font-size:13px}
+.tick .rail{overflow:hidden;flex:1;white-space:nowrap}
+.tick .run{display:inline-block;animation:run 80s linear infinite;padding-inline-start:100%}
+.tick .run span{margin-inline-end:48px}
+.tick .run span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);margin-inline-end:10px;vertical-align:middle}
+@keyframes run{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.tick .run{animation:none;padding:0}}
+/* card picture */
+.card{position:relative;overflow:hidden;color:#fff;border-radius:6px;background:radial-gradient(120% 90% at 0% 100%,#22336f 0,transparent 55%),radial-gradient(110% 85% at 100% 0%,#7a1d47 0,transparent 62%),#0b1024;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,3.2vw,40px);isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 26px,rgba(255,255,255,.028) 26px 29px),radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.5px) 0 0/22px 22px;z-index:-1}
+.card .brand{position:absolute;top:22px;inset-inline-start:24px;background:var(--red);font:800 14px/1 Cairo,var(--sans);padding:6px 11px 8px;border-radius:6px}
+.card .en{position:absolute;top:28px;inset-inline-end:24px;font:600 10px/1 var(--sans);letter-spacing:3px;opacity:.7;direction:ltr}
+.chip{display:inline-block;color:#fff;background:rgba(215,20,47,.95);font-weight:600;font-size:13px;padding:2px 11px 4px;border-radius:4px;align-self:flex-start}
+.card h2{font-size:clamp(26px,3.4vw,42px);margin:16px 0 0}
+.card h2::after{content:"";display:block;width:72px;height:3px;background:var(--red);margin-top:18px}
+.card p{margin:16px 0 0;color:#c8cde2;font-size:17px;max-width:58ch}
+/* front */
+main{padding-block:32px 48px}
+.lead{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:36px}
+.lead .card{min-height:480px;cursor:pointer}
+.sec-t{display:flex;align-items:center;gap:14px;font:700 21px/1.3 var(--serif);margin:0 0 6px}
+.sec-t::after{content:"";flex:1;height:1px;background:var(--line)}
+.sec-t i{width:8px;height:8px;background:var(--red);border-radius:50%;flex:none}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}
+.row:first-of-type{border:0}
+.row .num{font:700 26px/1.1 var(--serif);color:var(--red)}
+.row b{display:block;font:600 17px/1.55 var(--serif)}
+.row small{color:var(--mute);font-size:13px}
+.row:hover b,.item:hover h4{color:var(--red)}
+.sec{margin-top:48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:30px 28px;margin-top:16px}
+.item{cursor:pointer;display:flex;flex-direction:column;gap:10px}
+.item .card{min-height:150px;padding:16px;justify-content:space-between;transition:filter .2s}
+.item:hover .card{filter:brightness(1.12)}
+.item .card .mark{font:800 13px/1 Cairo,var(--sans);opacity:.9}
+.item h4{margin:0;font:700 19px/1.55 var(--serif);transition:color .15s}
+.item p{margin:0;color:var(--mute);font-size:15px;line-height:1.7}
+.item .meta{font-size:13px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:36px;margin-top:48px}
+.op{background:var(--navy);color:#fff;border-radius:6px;padding:clamp(24px,3.4vw,40px);position:relative;overflow:hidden}
+.op::before{content:"”";position:absolute;top:-30px;inset-inline-start:18px;font:700 180px/1 var(--serif);color:var(--red);opacity:.9}
+.op h3{margin:40px 0 10px;font:600 14px/1 var(--sans);color:#f1a9b6}
+.op blockquote{margin:0;font:700 clamp(21px,2.4vw,28px)/1.6 var(--serif)}
+.op p{margin:14px 0 0;color:#b9bfd8;font-size:15px}
+.empty{padding:60px;text-align:center;color:var(--mute)}
+/* article */
+.art{max-width:760px;margin:0 auto}
+.art .card{min-height:420px}
+.art .meta{color:var(--mute);font-size:14px;margin:18px 0 0;display:flex;gap:10px;align-items:center}
+.art .txt{font:500 20px/2 var(--serif);margin-top:18px}
+.art .opn{border-inline-start:3px solid var(--red);background:var(--paper);padding:16px 20px;border-radius:4px;font-weight:600}
+.back{background:none;border:0;color:var(--mute);padding:8px 0;min-height:44px;margin-bottom:10px}
+.back:hover{color:var(--red)}
+.share{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.share a,.share button{background:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 20px;min-height:44px;font-weight:500;font-size:15px}
+.share a:hover,.share button:hover{border-color:var(--red);color:var(--red)}
+footer{background:var(--navy);color:#aeb4cf;padding:40px 0 30px;margin-top:30px}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
+footer p{margin:14px 0 0;max-width:46ch}
+footer a{color:#fff;font-weight:500;border-bottom:1px solid var(--red)}
+.note{font-size:13px;color:var(--mute);margin-top:40px;text-align:center}
+@media(max-width:900px){.lead,.cols{grid-template-columns:minmax(0,1fr)}.lead .card{min-height:400px}nav .wrap{justify-content:flex-start}}
+@media(max-width:600px){.mast .wrap{grid-template-columns:minmax(0,1fr)}.date{display:none}.brandbox{order:-1}.search{justify-self:stretch}.search input{width:100%}.logo{font-size:26px}.lead .card{min-height:360px}}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<header class="mast"><div class="wrap">
+  <span class="date" id="today"></span>
+  <a class="brandbox" href="#" aria-label="كليك نيوز، الرئيسية"><span class="logo">كليك نيوز</span><span class="latin">CLICK NEWS</span></a>
+  <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="ابحث في الأخبار…" aria-label="بحث"></form>
+</div></header>
+<nav aria-label="الأقسام"><div class="wrap" id="cats"></div></nav>
+<div class="tick" aria-label="آخر الأخبار"><div class="wrap"><b>عاجل</b><div class="rail"><div class="run" id="run"></div></div></div></div>
+<main class="wrap" id="app"><div class="empty">جارٍ تحميل الأخبار…</div></main>
+<footer><div class="wrap">
+  <div><span class="logo" style="font-size:22px">كليك نيوز</span>
+  <p>أخبار المغرب والمغرب العربي والعالم، بصوت يهمّ المواطن المغربي أولاً.</p></div>
+  <div style="text-align:end"><a href="https://www.facebook.com/152888985384362">تابعونا على فيسبوك</a><br><small>© 2026 كليك نيوز</small></div>
+</div></footer>
+<script>
+{
+const CATS=['الرئيسية','المغرب','سياسة','اقتصاد','شغل','مجتمع','تعليم','الصحراء','المغرب العربي','مغاربة العالم','العالم','ثقافة','رياضة'];
+const MONTHS=['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app');
+let news=[],cat='الرئيسية',q='';
+const d=t=>new Date(t);
+const hm=t=>{const x=d(t);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
+const day=t=>{const x=d(t);return x.getDate()+' '+MONTHS[x.getMonth()]+' '+x.getFullYear()};
+const when=t=>day(t)+' · '+hm(t);
+document.getElementById('today').textContent=day(new Date());
+const catsEl=document.getElementById('cats');
+const drawCats=()=>{catsEl.innerHTML=CATS.map(c=>`<button data-c="${esc(c)}" aria-current="${c===cat}">${esc(c)}</button>`).join('')};
+const bigCard=n=>`<div class="card" data-id="${esc(n.id)}"><span class="brand">كليك نيوز</span><span class="en">CLICK NEWS</span><span class="chip">${esc(n.c)}</span><h2 class="hl">${esc(n.h)}</h2><p>${esc(n.s)}</p></div>`;
+const row=(n,i)=>`<div class="row" data-id="${esc(n.id)}" tabindex="0"><span class="num">${i+1}</span><div><b>${esc(n.h)}</b><small>${esc(n.c)} · ${hm(n.t)}</small></div></div>`;
+const item=n=>`<article class="item" data-id="${esc(n.id)}" tabindex="0"><div class="card"><span class="mark">كليك نيوز</span><span class="chip">${esc(n.c)}</span></div><h4>${esc(n.h)}</h4><p>${esc(n.s)}</p><span class="meta">${when(n.t)}</span></article>`;
+const title=t=>`<h3 class="sec-t"><i></i>${esc(t)}</h3>`;
+const list=()=>{let l=news;if(cat!=='الرئيسية')l=l.filter(n=>n.c===cat);if(q)l=l.filter(n=>(n.h+' '+n.s).includes(q));return l};
+function front(){
+  const l=list();
+  if(!l.length){app.innerHTML=`<div class="empty">لا توجد أخبار ${q?'تطابق «'+esc(q)+'»':'في هذا القسم حالياً'}.</div>`;return}
+  if(cat!=='الرئيسية'||q){app.innerHTML=`<section>${title(q?'نتائج البحث: '+q:cat)}<div class="grid">${l.map(item).join('')}</div></section>`;return}
+  const lead=l.find(n=>n.top)||l[0];
+  const rest=l.filter(n=>n!==lead);
+  const ops=l.filter(n=>n.op);
+  const sport=l.filter(n=>n.c==='رياضة').slice(0,4);
+  const local=rest.filter(n=>n.c!=='رياضة').slice(5,11);
+  const older=rest.slice(11).filter(n=>n.c!=='رياضة');
+  app.innerHTML=`<div class="lead">${bigCard(lead)}<aside>${title('آخر الأخبار')}${rest.slice(0,5).map(row).join('')}</aside></div>
+  <section class="sec">${title('قضايا المواطن')}<div class="grid">${local.map(item).join('')}</div></section>
+  <div class="cols"><section>${title('أخبار أخرى')}${older.slice(0,6).map(row).join('')}</section>
+  ${ops.length?`<aside class="op" data-id="${esc(ops[0].id)}" style="cursor:pointer"><h3>موقف كليك نيوز</h3><blockquote>${esc(ops[0].op)}</blockquote><p>${esc(ops[0].h)}</p></aside>`:''}</div>
+  ${sport.length?`<section class="sec">${title('رياضة')}<div class="grid">${sport.map(item).join('')}</div></section>`:''}
+  `;
+}
+function article(id){
+  const n=news.find(x=>x.id===id);if(!n){front();return}
+  const more=news.filter(x=>x!==n&&x.c===n.c).slice(0,3);
+  app.innerHTML=`<div class="art"><button class="back" id="bk">→ الرئيسية</button>${bigCard(n)}
+  <p class="meta"><span class="chip">${esc(n.c)}</span>${when(n.t)}</p>
+  <div class="txt"><p>${esc(n.s)}</p>${n.op?`<p class="opn">💬 موقف كليك نيوز: ${esc(n.op)}</p>`:''}</div>
+  <div class="share"><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}">شارك على فيسبوك</a><a href="https://wa.me/?text=${encodeURIComponent(n.h)}">شارك على واتساب</a><button id="cp">نسخ العنوان</button></div>
+  ${more.length?`<section class="sec">${title('في نفس القسم')}<div class="grid">${more.map(item).join('')}</div></section>`:''}</div>`;
+  window.scrollTo(0,0);
+}
+function route(){const h=location.hash.slice(1);if(/^n\d+$/.test(h))article(h);else front()}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('nav button');if(c){cat=c.dataset.c;q='';document.getElementById('q').value='';drawCats();if(location.hash)location.hash='';else front();return}
+  if(e.target.id==='bk'){location.hash='';return}
+  if(e.target.id==='cp'){const n=news.find(x=>'#'+x.id===location.hash);try{navigator.clipboard.writeText(n.h).then(()=>{e.target.textContent='تم النسخ ✓'},()=>{})}catch(_){};return}
+  const t=e.target.closest('[data-id]');if(t)location.hash=t.dataset.id;
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const t=e.target.closest&&e.target.closest('[data-id]');if(t)location.hash=t.dataset.id}});
+document.getElementById('sf').addEventListener('submit',e=>{e.preventDefault()});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim();cat='الرئيسية';drawCats();if(location.hash)location.hash='';else front()});
+addEventListener('hashchange',route);
+drawCats();
+fetch('news.json').then(r=>r.json()).then(j=>{
+  news=j.sort((a,b)=>d(b.t)-d(a.t));
+  document.getElementById('run').innerHTML=news.slice(0,8).map(n=>`<span>● ${esc(n.h)}</span>`).join('');
+  route();
+}).catch(()=>{app.innerHTML='<div class="empty">تعذّر تحميل الأخبار.</div>'});
+}
+</script>
+</body>
+</html>
