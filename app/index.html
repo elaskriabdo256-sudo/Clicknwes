@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كليك نيوز</title>
+<meta name="description" content="كليك نيوز: أخبار المغرب والمغرب العربي والعالم، أولاً بأول.">
+<meta name="theme-color" content="#0b1024">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="كليك نيوز">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">كليك نيوز</span>
+    <span class="latin">CLICK NEWS</span>
+  </div>
+  <div class="actions">
+    <button id="installBtn" class="pill" hidden>تثبيت التطبيق</button>
+    <button id="refreshBtn" class="icon-btn" aria-label="تحديث">⟳</button>
+  </div>
+</header>
+<nav id="chips" class="chips" aria-label="الأقسام"></nav>
+<div id="status" class="status" hidden></div>
+<main id="feed" class="feed" aria-live="polite"></main>
+
+<section id="article" class="article" hidden aria-modal="true" role="dialog">
+  <div class="article-bar">
+    <button id="backBtn" class="icon-btn" aria-label="رجوع">→</button>
+    <span class="logo small">كليك نيوز</span>
+    <button id="shareBtn" class="icon-btn" aria-label="مشاركة">⤴</button>
+  </div>
+  <div id="articleBody" class="article-body"></div>
+</section>
+
+<div id="iosHint" class="ios-hint" hidden>
+  لتثبيت التطبيق على الآيفون: اضغط زر المشاركة ⤴ ثم «إضافة إلى الشاشة الرئيسية».
+  <button id="iosClose" class="icon-btn" aria-label="إغلاق">✕</button>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
